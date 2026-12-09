@@ -1,0 +1,9 @@
+{
+  "appId": "com.techcorner.laporanpiket",
+  "appName": "Laporan Piket",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
