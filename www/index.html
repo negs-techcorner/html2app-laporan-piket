@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Keamanan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E;
+  --red-dim:#a00d24;
+  --red-faint:#fdf0f2;
+  --ink:#1a1a1a;
+  --ink2:#555;
+  --ink3:#999;
+  --line:#e8e8e8;
+  --surface:#ffffff;
+  --bg:#f4f3f1;
+  --radius:14px;
+  --radius-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  padding:1rem;
+  min-height:100vh;
+}
+@media(max-width:400px){
+  body{padding:.625rem}
+}
+
+/* ── HEADER ── */
+.header{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  background:var(--ink);
+  border-radius:var(--radius);
+  padding:.875rem 1.125rem;
+  margin-bottom:.875rem;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';
+  position:absolute;
+  right:-20px;top:-30px;
+  width:120px;height:120px;
+  background:var(--red);
+  border-radius:50%;
+  opacity:.15;
+}
+.header::after{
+  content:'';
+  position:absolute;
+  right:30px;top:10px;
+  width:60px;height:60px;
+  background:var(--red);
+  border-radius:50%;
+  opacity:.1;
+}
+.logo-wrap{
+  flex-shrink:0;
+  width:42px;height:42px;
+  background:var(--red);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-wrap svg{width:22px;height:22px}
+.header-text h1{
+  font-size:14px;
+  font-weight:600;
+  color:#fff;
+  letter-spacing:.01em;
+  line-height:1.3;
+}
+.header-text p{
+  font-size:11px;
+  color:rgba(255,255,255,.45);
+  margin-top:2px;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+/* ── META BAR ── */
+.meta-bar{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:.75rem 1.125rem;
+  margin-bottom:.875rem;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+  flex-wrap:wrap;
+}
+.meta-divider{width:1px;height:32px;background:var(--line);flex-shrink:0}
+.meta-clock-wrap{margin-left:auto;flex-shrink:0}
+@media(max-width:400px){
+  .meta-bar{gap:.5rem;padding:.625rem .875rem}
+  .meta-divider{display:none}
+  .meta-clock-wrap{margin-left:0;width:100%;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.125rem}
+  #clock-display{font-size:18px}
+  input[type=date]{font-size:12px;padding:.25rem .4rem}
+}
+.field-label{font-size:10px;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+input[type=date]{
+  padding:.3rem .5rem;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  font-size:13px;color:var(--ink);
+  background:var(--surface);
+  outline:none;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  transition:border-color .15s;
+}
+input[type=date]:focus{border-color:var(--red)}
+input[type=text]{
+  padding:.35rem .6rem;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  font-size:12px;color:var(--ink);
+  background:var(--surface);
+  outline:none;
+  font-family:'DM Sans',sans-serif;
+  width:100%;
+  transition:border-color .15s;
+}
+input[type=text]:focus{border-color:var(--red)}
+.shift-group{display:flex;gap:5px}
+.shift-btn{
+  font-size:12px;
+  font-weight:500;
+  padding:.3rem .85rem;
+  border-radius:7px;
+  cursor:pointer;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink2);
+  font-family:'DM Sans',sans-serif;
+  transition:all .15s;
+  letter-spacing:.01em;
+}
+.shift-btn:hover{border-color:#ccc;color:var(--ink)}
+.shift-btn.active{
+  background:var(--red);
+  color:#fff;
+  border-color:var(--red);
+  box-shadow:0 2px 8px rgba(200,16,46,.25);
+}
+#clock-display{
+  font-family:'DM Mono',monospace;
+  font-size:22px;
+  font-weight:500;
+  color:var(--red);
+  letter-spacing:.5px;
+  line-height:1;
+}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.6rem 1rem;
+  background:#fafafa;
+  border-bottom:1px solid var(--line);
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--ink2);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+}
+.var-badge{
+  font-size:10px;
+  color:var(--ink3);
+  font-weight:400;
+  margin-left:5px;
+  background:#eee;
+  padding:1px 5px;
+  border-radius:4px;
+  text-transform:none;
+  letter-spacing:0;
+}
+.card-body{padding:.875rem 1rem}
+
+/* ── TOGGLES ── */
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.45rem 0;
+  border-bottom:1px solid #f5f5f5;
+}
+.toggle-row:last-of-type{border-bottom:none}
+.toggle-label{font-size:13px;color:var(--ink);font-weight:400}
+.switch{position:relative;width:40px;height:23px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+  position:absolute;inset:0;
+  background:#ddd;border-radius:23px;
+  cursor:pointer;transition:.2s;
+}
+.slider:before{
+  content:'';position:absolute;
+  width:17px;height:17px;
+  left:3px;bottom:3px;
+  background:#fff;border-radius:50%;
+  transition:.2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.switch input:checked+.slider{background:var(--red)}
+.switch input:checked+.slider:before{transform:translateX(17px)}
+
+/* ── NOTES ── */
+.notes-area{margin-top:.75rem;padding-top:.75rem;border-top:1px solid #f0f0f0}
+.add-note-row{display:flex;gap:.375rem;margin-bottom:.5rem}
+.add-note-row input{flex:1}
+.add-note-row button{
+  padding:.3rem .7rem;border:none;
+  background:var(--red);color:#fff;
+  border-radius:7px;font-size:11px;
+  cursor:pointer;white-space:nowrap;
+  font-family:'DM Sans',sans-serif;
+  font-weight:500;
+  transition:background .15s;
+}
+.add-note-row button:hover{background:var(--red-dim)}
+.note-item{
+  display:flex;align-items:flex-start;gap:6px;
+  padding:.35rem .6rem;
+  background:#f9f9f9;
+  border:1px solid #eee;
+  border-radius:7px;
+  margin-bottom:.3rem;
+  font-size:12px;color:var(--ink2);
+}
+.note-dot{color:var(--red);font-size:10px;margin-top:2px;flex-shrink:0}
+.note-del{
+  background:none;border:none;cursor:pointer;
+  color:#ccc;font-size:16px;line-height:1;
+  margin-left:auto;padding:0;flex-shrink:0;
+}
+.note-del:hover{color:var(--red)}
+
+/* ── PREVIEW ── */
+.preview-box{
+  font-family:'DM Mono',monospace;
+  font-size:11.5px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  color:#444;
+  min-height:64px;
+  background:#fafafa;
+  border:1px solid #f0f0f0;
+  border-radius:8px;
+  padding:.625rem .75rem;
+}
+
+/* ── BUTTONS ── */
+.btn-swap{
+  width:26px;height:26px;
+  border:none;background:none;cursor:pointer;
+  color:#ccc;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;border-radius:6px;padding:0;
+  transition:all .15s;
+}
+.btn-swap:hover{color:var(--red);background:#fdf0f2}
+.btn-swap svg{width:14px;height:14px}
+.btn-copy{
+  width:100%;margin-top:.625rem;
+  font-size:12px;font-weight:500;
+  padding:.5rem;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  border-radius:8px;cursor:pointer;
+  color:var(--ink2);
+  font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .15s;
+  letter-spacing:.01em;
+}
+.btn-copy:hover{border-color:#ccc;background:#fafafa}
+.btn-copy.copied{
+  background:#f0faf4;
+  border-color:#4caf50;
+  color:#2e7d32;
+}
+
+/* ── LAYOUT ── */
+.area-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.75rem;
+  margin-bottom:.875rem;
+  align-items:start;
+}
+@media(max-width:520px){.area-wrap{grid-template-columns:1fr}}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:1.25rem;left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);color:#fff;
+  padding:.5rem 1.25rem;
+  border-radius:20px;font-size:12px;font-weight:500;
+  opacity:0;transition:opacity .25s;
+  pointer-events:none;z-index:99;
+  letter-spacing:.02em;
+}
+.toast.show{opacity:1}
+
+/* section spacer */
+.section-label{
+  font-size:10px;font-weight:600;
+  color:var(--ink3);letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:.5rem;
+  padding-left:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-wrap">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 3L5 7V13.5C5 18.4 9 22.8 14 24C19 22.8 23 18.4 23 13.5V7L14 3Z" stroke="white" stroke-width="1.75" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
+      <path d="M10 14L13 17L18 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Generator Laporan Keamanan</h1>
+    <p>PT. CPI Cicalengka — FP Division</p>
+  </div>
+</div>
+
+<!-- META BAR -->
+<div class="meta-bar">
+  <div>
+    <div class="field-label">Tanggal</div>
+    <input type="date" id="inp-tanggal" onchange="onDateChange()">
+  </div>
+  <div class="meta-divider"></div>
+  <div>
+    <div class="field-label">Shift</div>
+    <div class="shift-group">
+      <button class="shift-btn" id="btn-malam" onclick="setShift(this,'Malam')">Malam</button>
+      <button class="shift-btn" id="btn-pagi" onclick="setShift(this,'Pagi')">Pagi</button>
+    </div>
+  </div>
+  <div class="meta-clock-wrap">
+    <div id="clock-display"></div>
+  </div>
+</div>
+
+<!-- PIKET -->
+<div class="section-label">Laporan Awal Piket</div>
+<div class="card" style="margin-bottom:.875rem">
+  <div class="card-head">
+    <span>Pesan Pembuka <span class="var-badge" id="badge-piket">V1</span></span>
+    <button class="btn-swap" onclick="swapVariant('piket')" title="Ganti variasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="preview-box" id="preview-piket" style="margin-bottom:.625rem"></div>
+    <button class="btn-copy" id="copy-piket" onclick="copyArea('piket')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Salin
+    </button>
+  </div>
+</div>
+
+<!-- AREA 1 -->
+<div class="section-label">Area 1</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Pos 1, Truck Scale, Pos 2 & Office</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Pos 1</span>
+        <label class="switch"><input type="checkbox" id="t-pos1" checked onchange="gen('a1')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Truck Scale Depan</span>
+        <label class="switch"><input type="checkbox" id="t-truck" checked onchange="gen('a1')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Pos 2</span>
+        <label class="switch"><input type="checkbox" id="t-pos2" checked onchange="gen('a1')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Office Utama</span>
+        <label class="switch"><input type="checkbox" id="t-office" checked onchange="gen('a1')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a1" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a1')">+ Tambah</button>
+        </div>
+        <div id="notes-a1"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a1">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a1')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a1"></div>
+      <button class="btn-copy" id="copy-a1" onclick="copyArea('a1')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 2 -->
+<div class="section-label">Area 2</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">WH, Gudang & Office</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">WH (Warehouse)</span>
+        <label class="switch"><input type="checkbox" id="t-wh" checked onchange="gen('a2')"><span class="slider"></span></label>
+      </div>
+      <div style="padding:.3rem 0 .5rem 0;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid #f5f5f5">
+        <label style="font-size:11px;color:var(--ink3);white-space:nowrap;font-weight:500;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0">Tujuan Loading</label>
+        <input type="text" id="inp-loading-dest" placeholder="Nama tempat loading..." oninput="gen('a2')" style="font-size:12px">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Gudang Akunting, PGA & Salles</span>
+        <label class="switch"><input type="checkbox" id="t-gudang" checked onchange="gen('a2')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Office QC</span>
+        <label class="switch"><input type="checkbox" id="t-officeqc" checked onchange="gen('a2')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Office Plan 1</span>
+        <label class="switch"><input type="checkbox" id="t-plan1" checked onchange="gen('a2')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a2" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a2')">+ Tambah</button>
+        </div>
+        <div id="notes-a2"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a2">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a2')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a2"></div>
+      <button class="btn-copy" id="copy-a2" onclick="copyArea('a2')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 3 -->
+<div class="section-label">Area 3</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Packing, Input &amp; Transfer</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Packing Plan 1</span>
+        <label class="switch"><input type="checkbox" id="t-packing1" checked onchange="gen('a3')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Input IQF</span>
+        <label class="switch"><input type="checkbox" id="t-inputiqf" checked onchange="gen('a3')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Packing Transfer IQF</span>
+        <label class="switch"><input type="checkbox" id="t-transferiqf" checked onchange="gen('a3')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a3" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a3')">+ Tambah</button>
+        </div>
+        <div id="notes-a3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a3">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a3')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a3"></div>
+      <button class="btn-copy" id="copy-a3" onclick="copyArea('a3')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 4 -->
+<div class="section-label">Area 4</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Cut Up, Screw Chiller, Evis &amp; Defeathering</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Cut Up</span>
+        <label class="switch"><input type="checkbox" id="t-cutup" checked onchange="gen('a4')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Screw Chiller</span>
+        <label class="switch"><input type="checkbox" id="t-screwchiller" checked onchange="gen('a4')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Evis</span>
+        <label class="switch"><input type="checkbox" id="t-evis" checked onchange="gen('a4')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Defeathering</span>
+        <label class="switch"><input type="checkbox" id="t-defeathering" checked onchange="gen('a4')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a4" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a4')">+ Tambah</button>
+        </div>
+        <div id="notes-a4"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a4">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a4')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a4"></div>
+      <button class="btn-copy" id="copy-a4" onclick="copyArea('a4')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 5 -->
+<div class="section-label">Area 5</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">WHDS, WWTP, Compressor, Trafo &amp; Office Engineering</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">WHDS</span>
+        <label class="switch"><input type="checkbox" id="t-whds" checked onchange="gen('a5')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">WWTP</span>
+        <label class="switch"><input type="checkbox" id="t-wwtp" checked onchange="gen('a5')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Compressor Plan 1</span>
+        <label class="switch"><input type="checkbox" id="t-comp" checked onchange="gen('a5')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Trafo &amp; Genset</span>
+        <label class="switch"><input type="checkbox" id="t-trafo" checked onchange="gen('a5')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Office Engineering</span>
+        <label class="switch"><input type="checkbox" id="t-office-eng" checked onchange="gen('a5')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a5" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a5')">+ Tambah</button>
+        </div>
+        <div id="notes-a5"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a5">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a5')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a5"></div>
+      <button class="btn-copy" id="copy-a5" onclick="copyArea('a5')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 6 -->
+<div class="section-label">Area 6</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Drystore Plan 1, Domestik, Sampah, Chemikal &amp; Boiler</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Drystore Plan 1</span>
+        <label class="switch"><input type="checkbox" id="t-drystore-p1" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Domestik</span>
+        <label class="switch"><input type="checkbox" id="t-domestik" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Pintu Sampah</span>
+        <label class="switch"><input type="checkbox" id="t-pintu-sampah" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Gudang Chemikal</span>
+        <label class="switch"><input type="checkbox" id="t-gudang-chemikal" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Boiler Plan 1</span>
+        <label class="switch"><input type="checkbox" id="t-boiler" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a6" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a6')">+ Tambah</button>
+        </div>
+        <div id="notes-a6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a6">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a6')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a6"></div>
+      <button class="btn-copy" id="copy-a6" onclick="copyArea('a6')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 7 -->
+<div class="section-label">Area 7</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Pompa Air, Loading, Truck Scale &amp; Marus</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Area Pompa Air</span>
+        <label class="switch"><input type="checkbox" id="t-pompa-air" checked onchange="gen('a7')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Loading</span>
+        <label class="switch"><input type="checkbox" id="t-loading" checked onchange="gen('a7')"><span class="slider"></span></label>
+      </div>
+      <div style="padding:.3rem 0 .5rem 0;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid #f5f5f5;flex-wrap:wrap;gap:.375rem">
+        <label style="font-size:11px;color:var(--ink3);white-space:nowrap;font-weight:500;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0">Truck di-loading</label>
+        <input type="number" id="inp-truck-loaded" placeholder="27" min="0" oninput="gen('a7')" style="font-size:12px;width:70px;padding:.35rem .6rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;outline:none;color:var(--ink)">
+        <label style="font-size:11px;color:var(--ink3);white-space:nowrap;font-weight:500;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0">Total masuk</label>
+        <input type="number" id="inp-truck-total" placeholder="32" min="0" oninput="gen('a7')" style="font-size:12px;width:70px;padding:.35rem .6rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;outline:none;color:var(--ink)">
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Truck Scale</span>
+        <label class="switch"><input type="checkbox" id="t-truckscale7" checked onchange="gen('a7')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Truck Stand</span>
+        <label class="switch"><input type="checkbox" id="t-truckstand" checked onchange="gen('a7')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Marus</span>
+        <label class="switch"><input type="checkbox" id="t-marus" onchange="gen('a7')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a7" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a7')">+ Tambah</button>
+        </div>
+        <div id="notes-a7"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a7">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a7')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a7"></div>
+      <button class="btn-copy" id="copy-a7" onclick="copyArea('a7')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 8 -->
+<div class="section-label">Area 8</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Cangkang, Boiler &amp; Loker Evis</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Stok Cangkang</span>
+        <label class="switch"><input type="checkbox" id="t-cangkang" checked onchange="gen('a8')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Boiler Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-boiler2" checked onchange="gen('a8')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Trafo Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-trafo2" checked onchange="gen('a8')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Panel Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-panel2" checked onchange="gen('a8')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Loker Evis</span>
+        <label class="switch"><input type="checkbox" id="t-loker-evis" checked onchange="gen('a8')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a8" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a8')">+ Tambah</button>
+        </div>
+        <div id="notes-a8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a8">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a8')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a8"></div>
+      <button class="btn-copy" id="copy-a8" onclick="copyArea('a8')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 9 -->
+<div class="section-label">Area 9</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Compressor, Transfer, Premix &amp; WH</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Compressor Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-comp2" checked onchange="gen('a9')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Pintu Transfer ke Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-transfer2" checked onchange="gen('a9')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Premix</span>
+        <label class="switch"><input type="checkbox" id="t-premix" checked onchange="gen('a9')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Loker Cut Up</span>
+        <label class="switch"><input type="checkbox" id="t-loker-cutup" checked onchange="gen('a9')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Pintu WH</span>
+        <label class="switch"><input type="checkbox" id="t-pintu-wh" checked onchange="gen('a9')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a9" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a9')">+ Tambah</button>
+        </div>
+        <div id="notes-a9"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a9">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a9')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a9"></div>
+      <button class="btn-copy" id="copy-a9" onclick="copyArea('a9')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 10 -->
+<div class="section-label">Area 10</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Packing FP &amp; SP, Sortir &amp; Multivac</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Packing FP</span>
+        <label class="switch"><input type="checkbox" id="t-packing-fp" checked onchange="gen('a10')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Sortir FP before IQF</span>
+        <label class="switch"><input type="checkbox" id="t-sortir-fp" checked onchange="gen('a10')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Packing SP</span>
+        <label class="switch"><input type="checkbox" id="t-packing-sp" checked onchange="gen('a10')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Multivac</span>
+        <label class="switch"><input type="checkbox" id="t-multivac" checked onchange="gen('a10')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Packing Sausage</span>
+        <label class="switch"><input type="checkbox" id="t-packing-sausage" checked onchange="gen('a10')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a10" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a10')">+ Tambah</button>
+        </div>
+        <div id="notes-a10"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a10">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a10')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a10"></div>
+      <button class="btn-copy" id="copy-a10" onclick="copyArea('a10')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 11 -->
+<div class="section-label">Area 11</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Friyer, Chamber SP &amp; MP</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Area Friyer</span>
+        <label class="switch"><input type="checkbox" id="t-friyer" checked onchange="gen('a11')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Chamber SP</span>
+        <label class="switch"><input type="checkbox" id="t-chamber-sp" checked onchange="gen('a11')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">MP Further</span>
+        <label class="switch"><input type="checkbox" id="t-mp-further" checked onchange="gen('a11')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">MP Sausage</span>
+        <label class="switch"><input type="checkbox" id="t-mp-sausage" checked onchange="gen('a11')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a11" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a11')">+ Tambah</button>
+        </div>
+        <div id="notes-a11"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a11">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a11')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a11"></div>
+      <button class="btn-copy" id="copy-a11" onclick="copyArea('a11')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 12 -->
+<div class="section-label">Area 12</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Mushola &amp; Area Nitrogen</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Mushola</span>
+        <label class="switch"><input type="checkbox" id="t-mushola" checked onchange="gen('a12')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Area Gas LPG &amp; Nitrogen</span>
+        <label class="switch"><input type="checkbox" id="t-nitrogen" checked onchange="gen('a12')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a12" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a12')">+ Tambah</button>
+        </div>
+        <div id="notes-a12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a12">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a12')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a12"></div>
+      <button class="btn-copy" id="copy-a12" onclick="copyArea('a12')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 13 -->
+<div class="section-label">Area 13</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Kantin, Smoking Area &amp; WS</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Kantin</span>
+        <label class="switch"><input type="checkbox" id="t-kantin" checked onchange="gen('a13')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Smoking Area</span>
+        <label class="switch"><input type="checkbox" id="t-smoking" checked onchange="gen('a13')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">WS &amp; Tungku</span>
+        <label class="switch"><input type="checkbox" id="t-ws-tungku" checked onchange="gen('a13')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a13" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a13')">+ Tambah</button>
+        </div>
+        <div id="notes-a13"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a13">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a13')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a13"></div>
+      <button class="btn-copy" id="copy-a13" onclick="copyArea('a13')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 14 -->
+<div class="section-label">Area 14</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">WWTP, Loker MP &amp; Loker Packing</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">WWTP Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-wwtp-p2" checked onchange="gen('a14')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Loker MP</span>
+        <label class="switch"><input type="checkbox" id="t-loker-mp" checked onchange="gen('a14')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Loker Packing Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-loker-packing" checked onchange="gen('a14')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a14" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a14')">+ Tambah</button>
+        </div>
+        <div id="notes-a14"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a14">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a14')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a14"></div>
+      <button class="btn-copy" id="copy-a14" onclick="copyArea('a14')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- AREA 15 -->
+<div class="section-label">Area 15</div>
+<div class="area-wrap">
+  <div class="card">
+    <div class="card-head">Area Parkir &amp; WH Plan 2</div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Area Parkir</span>
+        <label class="switch"><input type="checkbox" id="t-parkir" checked onchange="gen('a15')"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">WH Plan 2</span>
+        <label class="switch"><input type="checkbox" id="t-wh-p2" checked onchange="gen('a15')"><span class="slider"></span></label>
+      </div>
+      <div class="notes-area">
+        <div class="add-note-row">
+          <input type="text" id="note-input-a15" placeholder="Catatan tambahan...">
+          <button onclick="addNote('a15')">+ Tambah</button>
+        </div>
+        <div id="notes-a15"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <span>Preview <span class="var-badge" id="badge-a15">V1</span></span>
+      <button class="btn-swap" onclick="swapVariant('a15')" title="Ganti variasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="preview-box" id="preview-a15"></div>
+      <button class="btn-copy" id="copy-a15" onclick="copyArea('a15')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PENUTUP -->
+<div class="section-label">Penutup</div>
+<div class="card" style="margin-bottom:.875rem">
+  <div class="card-head">
+    <span>Pesan Penutup <span class="var-badge" id="badge-penutup">V1</span></span>
+    <button class="btn-swap" onclick="swapPenutup()" title="Ganti variasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="preview-box" id="preview-penutup" style="margin-bottom:.625rem"></div>
+    <button class="btn-copy" id="copy-penutup" onclick="copyPenutup()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Salin
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Disalin ke clipboard</div>
+
+<script>
+let shift='Malam';
+let sesi=1;
+let notes={a1:[],a2:[],a3:[],a4:[],a5:[],a6:[],a7:[],a8:[],a9:[],a10:[],a11:[],a12:[],a13:[],a14:[],a15:[]};
+let variantIdx={a1:0,a2:0,a3:0,a4:0,a5:0,a6:0,a7:0,a8:0,a9:0,a10:0,a11:0,a12:0,a13:0,a14:0,a15:0,piket:0,penutup:0};
+
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function formatTgl(val){
+  if(!val)return'';
+  const d=new Date(val+'T00:00:00');
+  return`${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+const piketCfg={
+  malam:{v:[
+    (s,tgl)=>`Selamat malam Pak dan team management piket.\nIzin melaporkan piket sesi 1 malam hari ${tgl} di temani tim security\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Pak dan rekan-rekan management piket.\nBersama ini kami laporkan pelaksanaan piket sesi 1 malam hari ${tgl} bersama tim security\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Pak dan seluruh team piket.\nIzin menyampaikan laporan piket sesi 1 pada malam hari ${tgl}, didampingi oleh tim security\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Bapak dan team management.\nDengan hormat kami laporkan kegiatan piket sesi 1 malam hari ${tgl} bersama tim security yang bertugas\nTerimakasih`
+  ]},
+  pagi:{v:[
+    (s,tgl)=>`Selamat pagi Pak dan team management piket.\nIzin melaporkan piket sesi 2 pagi hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat pagi Pak dan rekan-rekan management piket.\nBersama ini kami laporkan pelaksanaan piket sesi 2 pagi hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat pagi Pak dan seluruh team piket.\nIzin menyampaikan laporan piket sesi 2 pada pagi hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat pagi Bapak dan team management.\nDengan hormat kami laporkan kegiatan piket sesi 2 pagi hari ${tgl}\nTerimakasih`
+  ]}
+};
+
+const cfg={
+  a1:{items:[
+    {id:'t-pos1',
+     ok:['Pos 1 terpantau aman, petugas stand by','Pos 1 dalam kondisi aman, petugas berjaga di tempat','Kondisi Pos 1 aman terkendali, petugas siap di posisi','Pos 1 terpantau kondusif, petugas standby di area'],
+     no:['Pos 1 terpantau tidak kondusif, petugas tidak ada di area','Kondisi Pos 1 kurang aman, tidak ada petugas yang berjaga','Pos 1 tidak terpantau aman, petugas tidak berada di tempat','Pos 1 dalam kondisi tidak terkendali, petugas absen dari area']},
+    {id:'t-truck',
+     ok:(v)=>shift==='Malam'
+       ?['Truck scale depan terpantau aman, tidak ada aktivitas','Area truck scale depan kondusif, tidak terdapat aktivitas kendaraan','Truck scale depan dalam keadaan aman, tidak ada kegiatan','Kondisi truck scale depan aman, area sepi dari aktivitas'][v]
+       :['Truck scale depan terpantau aman, belum ada kegiatan','Area truck scale depan kondusif, belum terdapat aktivitas kendaraan','Truck scale depan dalam keadaan aman, belum ada aktivitas','Kondisi truck scale depan aman, area masih sepi dari kegiatan'][v],
+     no:(v)=>shift==='Malam'
+       ?['Truck scale depan terpantau aman, masih ada aktivitas','Area truck scale depan kondusif, namun masih terdapat aktivitas kendaraan','Truck scale depan dalam keadaan aman, masih ada kegiatan berlangsung','Kondisi truck scale depan aman, namun area masih ada aktivitas'][v]
+       :['Truck scale depan terpantau aman, sudah ada aktivitas','Area truck scale depan kondusif, sudah terdapat aktivitas kendaraan','Truck scale depan dalam keadaan aman, sudah ada kegiatan berlangsung','Kondisi truck scale depan aman, area sudah ada aktivitas'][v]},
+    {id:'t-pos2',
+     ok:['Pos 2 terpantau aman, petugas stand by di area','Pos 2 dalam kondisi aman, petugas berjaga di lokasi','Kondisi Pos 2 terpantau kondusif, petugas siap di area','Pos 2 aman terkendali, petugas standby dan siaga'],
+     no:['Pos 2 tampak tidak aman, petugas tidak stand by di area','Kondisi Pos 2 kurang kondusif, petugas tidak berada di lokasi','Pos 2 tidak terpantau aman, tidak ada petugas yang berjaga','Pos 2 dalam kondisi tidak terkendali, petugas tidak siaga di area']},
+    {id:'t-office',
+     ok:['Office utama pintu terkunci','Pintu office utama dalam kondisi terkunci','Office utama terpantau aman, pintu sudah terkunci','Kondisi office utama aman, pintu terkunci rapat'],
+     no:['Office utama pintu terbuka','Pintu office utama ditemukan dalam kondisi terbuka','Office utama terpantau tidak aman, pintu dalam keadaan terbuka','Kondisi office utama perlu perhatian, pintu tidak terkunci']}
+  ]},
+  a2:{items:[
+    {id:'t-wh',
+     ok:(v)=>{const dest=document.getElementById('inp-loading-dest').value.trim()||'[Tujuan]';return['WH terpantau aman, proses loading ke '+dest+' berlangsung','Kondisi WH aman, kegiatan loading ke '+dest+' sedang berjalan','WH terpantau kondusif, aktivitas loading ke '+dest+' masih berlangsung','Area WH aman terkendali, proses loading ke '+dest+' dalam pengawasan'][v];},
+     no:(v)=>['WH terpantau aman, tidak ada aktivitas loading','Kondisi WH aman, area sepi dari kegiatan loading','WH dalam keadaan aman, tidak terdapat aktivitas di area','Area WH terpantau kondusif, tidak ada kegiatan loading'][v]},
+    {id:'t-gudang',
+     ok:['Gudang Akunting, PGA & Salles aman, pintu terkunci','Kondisi Gudang Akunting, PGA & Salles aman, seluruh pintu terkunci','Gudang Akunting, PGA & Salles terpantau aman, pintu dalam kondisi terkunci','Area Gudang Akunting, PGA & Salles terkendali, pintu terkunci rapat'],
+     no:['Gudang Akunting, PGA & Salles ditemukan pintu terbuka','Kondisi Gudang Akunting, PGA & Salles perlu perhatian, pintu tidak terkunci','Gudang Akunting, PGA & Salles terpantau tidak aman, pintu dalam kondisi terbuka','Area Gudang Akunting, PGA & Salles tidak terkendali, pintu tidak terkunci']},
+    {id:'t-officeqc',
+     ok:['Office QC pintu terkunci','Pintu Office QC dalam kondisi terkunci','Office QC terpantau aman, pintu sudah terkunci','Kondisi Office QC aman, pintu terkunci rapat'],
+     no:['Office QC pintu terbuka','Pintu Office QC ditemukan dalam kondisi terbuka','Office QC terpantau tidak aman, pintu dalam keadaan terbuka','Kondisi Office QC perlu perhatian, pintu tidak terkunci']},
+    {id:'t-plan1',
+     ok:['Office Plan 1 pintu terkunci, belum ada aktivitas','Kondisi Office Plan 1 aman, pintu terkunci dan belum ada kegiatan','Office Plan 1 terpantau aman, belum terdapat aktivitas','Area Office Plan 1 terkendali, pintu terkunci dan sepi'],
+     no:['Office Plan 1 sudah ada aktivitas','Office Plan 1 terpantau aktif, sudah ada kegiatan berlangsung','Kondisi Office Plan 1 aktif, terdapat aktivitas di dalam','Office Plan 1 dalam kondisi aktif, kegiatan sudah berjalan']}
+  ]},
+  a3:{items:[
+    {id:'t-packing1',
+     ok:['Packing Plan 1 terpantau aman','Kondisi Packing Plan 1 aman terkendali','Packing Plan 1 terpantau kondusif dan aman','Area Packing Plan 1 dalam kondisi aman'],
+     no:['Packing Plan 1 terpantau terjadi penumpukan produk','Packing Plan 1 tampak banyak antrian produk yang belum terselesaikan','Di area Packing Plan 1 terlihat penumpukan produk cukup signifikan','Packing Plan 1 terpantau produk menumpuk, antrian belum terurai']},
+    {id:'t-inputiqf',
+     ok:['Input IQF terpantau aman lancar','Kondisi Input IQF aman dan berjalan lancar','Input IQF terpantau kondusif, proses berlangsung lancar','Area Input IQF aman terkendali, aktivitas berjalan lancar'],
+     no:['Input IQF terpantau antrian produk cukup panjang','Proses Input IQF terlihat terhambat, produk tampak mengantre','Input IQF terpantau kurang lancar, terdapat antrian produk di jalur masuk','Kondisi Input IQF tampak padat, antrian produk belum terkurai']},
+    {id:'t-transferiqf',
+     ok:['Packing transfer IQF lancar','Proses packing transfer IQF berjalan lancar','Packing transfer IQF terpantau kondusif dan lancar','Aktivitas packing transfer IQF berlangsung lancar'],
+     no:['Packing transfer IQF terpantau terjadi penumpukan produk di jalur transfer','Transfer IQF tampak terhambat, produk menumpuk di titik packing','Jalur packing transfer IQF terlihat padat, terdapat antrian produk','Packing transfer IQF terpantau kurang lancar, produk tampak menumpuk menunggu proses']}
+  ]},
+  a4:{items:[
+    {id:'t-cutup',
+     ok:['Cut Up terpantau aman, proses produksi berjalan normal','Kondisi area Cut Up aman terkendali, aktivitas produksi berlangsung','Area Cut Up terpantau kondusif, kegiatan produksi berjalan baik','Cut Up dalam kondisi aman, proses produksi terpantau lancar'],
+     no:['Cut Up sedang proses cleaning, aktivitas produksi dihentikan sementara','Area Cut Up terpantau sedang dalam proses cleaning','Kondisi Cut Up saat ini sedang cleaning, belum ada aktivitas produksi','Cut Up tidak beroperasi, area sedang dalam proses pembersihan']},
+    {id:'t-screwchiller',
+     ok:['Screw Chiller terpantau aman, sistem pendingin berjalan normal','Kondisi Screw Chiller aman terkendali, sistem beroperasi dengan baik','Screw Chiller terpantau kondusif, tidak ada kendala pada sistem','Area Screw Chiller aman, sistem pendingin berfungsi optimal'],
+     no:['Screw Chiller terpantau terdapat kendala, sistem perlu pengecekan','Kondisi Screw Chiller perlu perhatian, ditemukan gangguan operasional','Screw Chiller terpantau tidak normal, sistem pendingin mengalami gangguan','Area Screw Chiller dalam kondisi waspada, terdapat masalah pada sistem']},
+    {id:'t-evis',
+     ok:['Evis terpantau lancar, proses eviscerasi berjalan normal','Kondisi area Evis aman, aktivitas eviscerasi berlangsung lancar','Evis terpantau kondusif, proses berjalan sesuai standar','Area Evis aman terkendali, kegiatan eviscerasi lancar tanpa hambatan'],
+     no:['Evis terpantau terjadi hambatan, proses eviscerasi terganggu','Kondisi Evis perlu perhatian, terdapat gangguan pada proses','Evis terpantau kurang lancar, aktivitas eviscerasi mengalami kendala','Area Evis terpantau tidak kondusif, proses eviscerasi terhambat']},
+    {id:'t-defeathering',
+     ok:['Defeathering terpantau aman, proses pencabutan bulu berjalan normal','Kondisi area Defeathering aman terkendali, proses berlangsung baik','Defeathering terpantau kondusif, aktivitas produksi berjalan lancar','Area Defeathering aman, proses pencabutan bulu berfungsi optimal'],
+     no:['Defeathering terpantau terdapat kendala, proses pencabutan bulu terganggu','Kondisi Defeathering perlu perhatian, ditemukan gangguan pada proses','Defeathering terpantau tidak normal, aktivitas produksi mengalami hambatan','Area Defeathering dalam kondisi waspada, proses pencabutan bulu terkendala']}
+  ]},
+  a5:{items:[
+    {id:'t-whds',
+     ok:['WHDS terpantau aman, tidak ada aktivitas, pintu terkunci','Kondisi WHDS aman terkendali, area sepi dan pintu terkunci rapat','WHDS terpantau kondusif, tidak terdapat aktivitas dan pintu dalam kondisi terkunci','Area WHDS aman, tidak ada kegiatan berlangsung, pintu terkunci'],
+     no:['WHDS tampak masih ada aktivitas','WHDS terpantau masih ada aktivitas di area','Kondisi WHDS tampak masih berlangsung aktivitas','Area WHDS tampak belum sepi, masih ada aktivitas']},
+    {id:'t-wwtp',
+     ok:['WWTP terpantau aman, petugas stand by di area','Kondisi WWTP aman terkendali, petugas berjaga di lokasi','WWTP terpantau kondusif, petugas siap standby di area','Area WWTP aman terkendali, petugas siaga di tempat'],
+     no:['WWTP terpantau ada gangguan, sistem pengolahan perlu dicek','Kondisi WWTP perlu perhatian, ditemukan kendala operasional','WWTP terpantau tidak normal, perlu penanganan segera','Area WWTP terpantau bermasalah, perlu diperiksa lebih lanjut']},
+    {id:'t-comp',
+     ok:['Compressor Plan 1 terpantau aman, staff stand by di area','Kondisi Compressor Plan 1 aman, petugas berjaga di lokasi','Compressor Plan 1 terpantau kondusif, staff siap standby di area','Area Compressor Plan 1 aman terkendali, staff siaga di tempat'],
+     no:['Compressor Plan 1 terpantau tidak ada staff, area perlu perhatian','Kondisi Compressor Plan 1 perlu pengawasan, tidak ada petugas berjaga','Compressor Plan 1 terpantau tanpa pengawasan, staff tidak berada di area','Area Compressor Plan 1 terpantau kosong, tidak ada staff yang stand by']},
+    {id:'t-trafo',
+     ok:['Area Trafo & Genset terpantau aman, sistem berjalan normal','Kondisi Trafo & Genset aman terkendali, tidak ada gangguan','Trafo & Genset terpantau kondusif, sistem beroperasi dengan baik','Area Trafo & Genset aman, tidak terdapat kendala pada sistem'],
+     no:['Area Trafo & Genset terpantau perlu perhatian, ditemukan kendala','Kondisi Trafo & Genset perlu pengecekan, terdapat gangguan sistem','Trafo & Genset terpantau tidak normal, sistem perlu pemeriksaan segera','Area Trafo & Genset dalam kondisi waspada, terdapat masalah pada sistem']},
+    {id:'t-office-eng',
+     ok:['Office Engineering terpantau aman dan kondusif, tidak ada aktivitas mencurigakan','Kondisi Office Engineering aman terkendali, pintu terkunci','Office Engineering terpantau kondusif, tidak ditemukan hal yang perlu diperhatikan','Area Office Engineering aman, situasi berjalan normal'],
+     no:['Office Engineering terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Kondisi Office Engineering perlu perhatian, ditemukan hal yang tidak semestinya','Office Engineering terpantau tidak kondusif, perlu ditindaklanjuti','Area Office Engineering terpantau pintu tidak terkunci, perlu pengecekan segera']}
+  ]},
+  a6:{items:[
+    {id:'t-drystore-p1',
+     ok:['Drystore Plan 1 terpantau aman dan kondusif, pintu terkunci','Kondisi Drystore Plan 1 aman terkendali, tidak ada aktivitas mencurigakan','Drystore Plan 1 terpantau kondusif, area gudang dalam kondisi baik','Area Drystore Plan 1 aman, tidak ditemukan hal yang perlu diperhatikan'],
+     no:['Drystore Plan 1 terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Kondisi Drystore Plan 1 perlu perhatian, ditemukan kendala di area gudang','Drystore Plan 1 terpantau tidak kondusif, pintu tidak terkunci','Area Drystore Plan 1 terpantau ada hal tidak semestinya, perlu ditindaklanjuti']},
+    {id:'t-domestik',
+     ok:['Area Domestik terpantau tidak ada aktivitas, pintu terkunci','Kondisi area Domestik aman, tidak ada aktivitas dan pintu terkunci rapat','Domestik terpantau kondusif, tidak terdapat aktivitas dan pintu dalam kondisi terkunci','Area Domestik aman terkendali, tidak ada kegiatan berlangsung dan pintu terkunci'],
+     no:['Area Domestik terpantau sudah ada aktivitas','Kondisi area Domestik aktif, terdapat aktivitas di area','Domestik terpantau sudah ada kegiatan berlangsung','Area Domestik terpantau aktif, sudah ada aktivitas']},
+    {id:'t-pintu-sampah',
+     ok:['Pintu sampah terpantau tertutup aman','Kondisi pintu sampah aman, dalam keadaan tertutup rapat','Pintu sampah terpantau kondusif, tertutup dan aman','Area pintu sampah aman terkendali, pintu dalam kondisi tertutup'],
+     no:['Pintu sampah terpantau dalam kondisi terbuka','Kondisi pintu sampah perlu perhatian, ditemukan dalam keadaan terbuka','Pintu sampah terpantau tidak aman, belum tertutup rapat','Area pintu sampah perlu pengecekan, pintu tidak dalam kondisi tertutup']},
+    {id:'t-gudang-chemikal',
+     ok:['Gudang chemikal terpantau aman, pintu terkunci','Kondisi Gudang chemikal aman terkendali, pintu terkunci rapat','Gudang chemikal terpantau kondusif, pintu dalam kondisi terkunci','Area Gudang chemikal aman, pintu terkunci dan terpantau'],
+     no:['Gudang chemikal terpantau pintu tidak terkunci, perlu perhatian','Kondisi Gudang chemikal perlu pengecekan, pintu ditemukan tidak terkunci','Gudang chemikal terpantau tidak aman, pintu dalam kondisi terbuka','Area Gudang chemikal perlu waspada, pintu tidak terkunci']},
+    {id:'t-boiler',
+     ok:['Boiler Plan 1 terpantau aman, tekanan dan suhu dalam batas normal','Kondisi Boiler Plan 1 aman, pembakaran berjalan stabil tanpa gangguan','Boiler Plan 1 terpantau kondusif, tekanan uap stabil dan terkendali','Area Boiler Plan 1 aman, sistem pemanasan beroperasi sesuai standar'],
+     no:['Boiler Plan 1 terpantau ada anomali tekanan, perlu pengecekan segera','Kondisi Boiler Plan 1 perlu perhatian, suhu dan tekanan tidak dalam batas normal','Boiler Plan 1 terpantau tidak stabil, pembakaran mengalami gangguan','Area Boiler Plan 1 dalam kondisi waspada, indikator tekanan menunjukkan kelainan']}
+  ]},
+  a7:{items:[
+    {id:'t-pompa-air',
+     ok:['Area pompa air terpantau aman, aliran air berjalan lancar','Kondisi pompa air aman terkendali, debit dan tekanan air normal','Pompa air terpantau kondusif, tidak ada kebocoran atau gangguan aliran','Area pompa air aman, seluruh unit pompa beroperasi dengan baik'],
+     no:['Area pompa air terpantau ada kebocoran, perlu penanganan segera','Kondisi pompa air perlu perhatian, debit air tidak normal','Pompa air terpantau tidak berfungsi optimal, aliran terganggu','Area pompa air dalam kondisi waspada, ditemukan indikasi gangguan pada unit pompa']},
+    {id:'t-loading',
+     ok:(v)=>{
+       const loaded=document.getElementById('inp-truck-loaded').value.trim()||'[?]';
+       const total=document.getElementById('inp-truck-total').value.trim()||'[?]';
+       return[
+         'Terpantau aktivitas lancar di area loading, truck '+loaded+' unit yang sudah di loading, total sudah masuk sebanyak '+total+' unit',
+         'Area loading terpantau kondusif, proses loading berjalan lancar, '+loaded+' unit sudah di-loading dari total '+total+' unit yang masuk',
+         'Kondisi area loading aman terkendali, aktivitas loading berlangsung lancar, '+loaded+' unit ter-loading dari '+total+' unit yang masuk',
+         'Area loading terpantau aktif dan lancar, sebanyak '+loaded+' unit sudah selesai di-loading, total '+total+' unit telah masuk'
+       ][v];
+     },
+     no:(v)=>{
+       return[
+         'Area loading terpantau tidak ada aktivitas loading berlangsung',
+         'Kondisi area loading terpantau sepi, tidak terdapat aktivitas loading',
+         'Area loading terpantau aman, tidak ada kegiatan loading saat ini',
+         'Area loading dalam kondisi standby, aktivitas loading belum berlangsung'
+       ][v];
+     }},
+    {id:'t-truckscale7',
+     ok:['Truckscale terpantau aman, petugas stand by','Kondisi truckscale aman terkendali, petugas berjaga di area','Truckscale terpantau kondusif, petugas siap standby di lokasi','Area truckscale aman, petugas standby dan siaga di tempat'],
+     no:['Truckscale terpantau tidak ada petugas, perlu perhatian','Kondisi truckscale perlu pengecekan, petugas tidak stand by di area','Truckscale terpantau tanpa pengawasan, petugas tidak ada di lokasi','Area truckscale terpantau kosong, tidak ada petugas yang berjaga']},
+    {id:'t-truckstand',
+     ok:['Area Truck stand terpantau aman','Kondisi area Truck stand aman terkendali','Area Truck stand terpantau kondusif dan aman','Truck stand dalam kondisi aman terpantau'],
+     no:['Area Truck stand terpantau perlu perhatian','Kondisi area Truck stand tidak kondusif, perlu pengecekan','Area Truck stand terpantau ada kendala','Truck stand terpantau tidak aman, perlu pemantauan lebih lanjut']},
+    {id:'t-marus',
+     ok:['Area Marus terpantau aman, tidak ada penumpukan','Kondisi area Marus aman terkendali, area bersih dari penumpukan','Area Marus terpantau kondusif, tidak ditemukan penumpukan','Marus terpantau aman, area dalam kondisi tertib'],
+     no:['Tampak penumpukan marus','Terpantau adanya penumpukan di area marus','Area Marus terpantau terdapat penumpukan, perlu penanganan','Kondisi area Marus perlu perhatian, ditemukan penumpukan']}
+  ]},
+  a8:{items:[
+    {id:'t-cangkang',
+     ok:['Stok Cangkang terpantau aman, stok masih tersedia banyak','Kondisi Stok Cangkang aman terkendali, ketersediaan stok masih banyak','Stok Cangkang terpantau aman, jumlah stok masih mencukupi','Area Stok Cangkang dalam kondisi aman, stok tersedia dalam jumlah banyak'],
+     no:['Stok Cangkang terpantau mulai menipis, perlu perhatian','Kondisi Stok Cangkang perlu pengecekan, stok mulai menipis','Stok Cangkang terpantau menipis, segera lakukan pengecekan','Area Stok Cangkang perlu perhatian, stok mulai berkurang dan menipis']},
+    {id:'t-boiler2',
+     ok:['Boiler Plan 2 aman, petugas standby di area','Kondisi Boiler Plan 2 aman terkendali, petugas berjaga di lokasi','Boiler Plan 2 terpantau kondusif, petugas siap standby di area','Area Boiler Plan 2 aman, petugas siaga di tempat'],
+     no:['Boiler Plan 2 terpantau tidak ada petugas, perlu perhatian','Kondisi Boiler Plan 2 perlu pengawasan, tidak ada petugas berjaga','Boiler Plan 2 terpantau tanpa pengawasan, petugas tidak berada di area','Area Boiler Plan 2 terpantau kosong, tidak ada petugas yang standby']},
+    {id:'t-trafo2',
+     ok:['Trafo Plan 2 terpantau aman','Kondisi Trafo Plan 2 aman terkendali, sistem berjalan normal','Trafo Plan 2 terpantau kondusif, tidak ada gangguan','Area Trafo Plan 2 aman, sistem beroperasi dengan baik'],
+     no:['Trafo Plan 2 terpantau perlu perhatian, ditemukan kendala','Kondisi Trafo Plan 2 perlu pengecekan, terdapat gangguan sistem','Trafo Plan 2 terpantau tidak normal, sistem perlu pemeriksaan segera','Area Trafo Plan 2 dalam kondisi waspada, terdapat masalah pada sistem']},
+    {id:'t-panel2',
+     ok:['Area panel Plan 2 terpantau aman','Kondisi Area Panel Plan 2 aman terkendali','Area Panel Plan 2 terpantau kondusif dan aman','Panel Plan 2 dalam kondisi aman terpantau'],
+     no:['Area panel Plan 2 terpantau perlu perhatian','Kondisi Area Panel Plan 2 tidak kondusif, perlu pengecekan','Area Panel Plan 2 terpantau ada kendala','Panel Plan 2 terpantau tidak aman, perlu pemantauan lebih lanjut']},
+    {id:'t-loker-evis',
+     ok:['Loker Evis terpantau aman, security stand by','Kondisi Loker Evis aman terkendali, security berjaga di lokasi','Loker Evis terpantau kondusif, security siap standby di area','Area Loker Evis aman, security siaga di tempat'],
+     no:['Loker Evis terpantau tidak ada security, perlu perhatian','Kondisi Loker Evis perlu pengawasan, tidak ada security berjaga','Loker Evis terpantau tanpa pengawasan, security tidak berada di area','Area Loker Evis terpantau kosong, tidak ada security yang standby']}
+  ]},
+  a9:{items:[
+    {id:'t-comp2',
+     ok:['Compressor Plan 2 terpantau aman, sistem berjalan normal','Kondisi Compressor Plan 2 aman terkendali, sistem beroperasi normal tanpa gangguan','Compressor Plan 2 terpantau kondusif, sistem berjalan stabil dan normal','Area Compressor Plan 2 aman, sistem kompressor beroperasi dengan normal'],
+     no:['Compressor Plan 2 terpantau sedang bermasalah, sistem mengalami kendala','Kondisi Compressor Plan 2 perlu perhatian, terdapat kendala pada sistem','Compressor Plan 2 terpantau tidak normal, sistem sedang mengalami gangguan','Area Compressor Plan 2 terpantau bermasalah, sistem kompressor mengalami kendala']},
+    {id:'t-transfer2',
+     ok:(v)=>shift==='Malam'
+       ?['Pintu transfer ke Plan 2 terpantau aman, pintu terkunci','Kondisi pintu transfer Plan 2 aman terkendali, pintu dalam keadaan terkunci','Pintu transfer ke Plan 2 terpantau kondusif, terkunci rapat','Area pintu transfer Plan 2 aman, pintu sudah terkunci'][v]
+       :['Pintu transfer ke Plan 2 terpantau aman, sudah ada aktivitas','Kondisi pintu transfer Plan 2 aman, aktivitas transfer berlangsung','Pintu transfer ke Plan 2 terpantau kondusif, kegiatan transfer sudah berjalan','Area pintu transfer Plan 2 aman terkendali, aktivitas sudah berlangsung'][v],
+     no:(v)=>shift==='Malam'
+       ?['Pintu transfer ke Plan 2 terpantau tidak terkunci, perlu perhatian','Kondisi pintu transfer Plan 2 perlu pengecekan, ditemukan tidak terkunci','Pintu transfer ke Plan 2 terpantau terbuka, segera lakukan pengecekan','Area pintu transfer Plan 2 tidak aman, pintu dalam kondisi tidak terkunci'][v]
+       :['Pintu transfer ke Plan 2 terpantau belum ada aktivitas','Kondisi pintu transfer Plan 2 sepi, belum ada kegiatan transfer','Pintu transfer ke Plan 2 terpantau kosong, aktivitas belum berlangsung','Area pintu transfer Plan 2 terpantau tidak ada aktivitas'][v]},
+    {id:'t-premix',
+     ok:['Premix terpantau aman, pintu terkunci','Kondisi Premix aman terkendali, pintu dalam keadaan terkunci','Premix terpantau kondusif dan aman, pintu terkunci rapat','Area Premix aman, pintu sudah terkunci'],
+     no:['Premix terpantau tidak aman, pintu tidak terkunci','Kondisi Premix perlu perhatian, pintu ditemukan tidak terkunci','Premix terpantau pintu terbuka, perlu pengecekan segera','Area Premix tidak aman, pintu dalam kondisi tidak terkunci']},
+    {id:'t-loker-cutup',
+     ok:['Loker Cut Up terpantau aman, secwan stand by','Kondisi Loker Cut Up aman terkendali, secwan berjaga di lokasi','Loker Cut Up terpantau kondusif, secwan siap standby di area','Area Loker Cut Up aman, secwan siaga di tempat'],
+     no:['Loker Cut Up terpantau tidak ada secwan, perlu perhatian','Kondisi Loker Cut Up perlu pengawasan, secwan tidak ada di lokasi','Loker Cut Up terpantau tanpa pengawasan, secwan tidak berada di area','Area Loker Cut Up terpantau kosong, tidak ada secwan yang standby']},
+    {id:'t-pintu-wh',
+     ok:['Pintu WH terpantau aman, pintu terkunci','Kondisi pintu WH aman terkendali, dalam keadaan terkunci','Pintu WH terpantau kondusif, terkunci rapat','Area pintu WH aman, sudah dalam kondisi terkunci'],
+     no:['Pintu WH terpantau tidak terkunci, perlu perhatian','Kondisi pintu WH perlu pengecekan, ditemukan tidak terkunci','Pintu WH terpantau terbuka, segera lakukan pengecekan','Area pintu WH tidak aman, pintu dalam kondisi tidak terkunci']}
+  ]},
+  a10:{items:[
+    {id:'t-packing-fp',
+     ok:['Packing FP terpantau aman','Kondisi area Packing FP aman terkendali','Packing FP terpantau kondusif dan aman','Area Packing FP dalam kondisi aman terpantau'],
+     no:['Packing FP terpantau terjadi penumpukan produk','Packing FP tampak banyak antrian produk yang belum terselesaikan','Di area Packing FP terlihat penumpukan produk cukup signifikan','Packing FP terpantau produk menumpuk, antrian belum terurai']},
+    {id:'t-sortir-fp',
+     ok:['Area sortir FP before IQF terpantau aman','Kondisi area sortir FP before IQF aman terkendali','Area sortir FP before IQF terpantau kondusif dan lancar','Sortir FP before IQF dalam kondisi aman terpantau'],
+     no:['Area sortir FP before IQF terpantau ada penumpukan','Kondisi sortir FP before IQF perlu perhatian, produk mengantre','Area sortir FP before IQF terpantau kurang lancar, ada antrian','Sortir FP before IQF terpantau produk menumpuk, perlu penanganan']},
+    {id:'t-packing-sp',
+     ok:['Packing SP terpantau aman','Kondisi area Packing SP aman terkendali','Packing SP terpantau kondusif dan aman','Area Packing SP dalam kondisi aman terpantau'],
+     no:['Packing SP terpantau terjadi penumpukan produk','Packing SP tampak ada antrian produk yang belum terselesaikan','Di area Packing SP terlihat penumpukan produk','Packing SP terpantau produk menumpuk, antrian belum terurai']},
+    {id:'t-multivac',
+     ok:['Multivac terpantau aman, mesin beroperasi normal','Kondisi Multivac aman terkendali, mesin berjalan stabil','Multivac terpantau kondusif, proses vacuum berlangsung normal','Area Multivac aman, mesin vacuum beroperasi dengan baik'],
+     no:['Multivac terpantau ada kendala, mesin mengalami gangguan','Kondisi Multivac perlu perhatian, terdapat gangguan operasional','Multivac terpantau tidak normal, mesin vacuum mengalami masalah','Area Multivac perlu waspada, terdapat gangguan pada mesin vacuum']},
+    {id:'t-packing-sausage',
+     ok:['Area packing sausage terpantau aman','Kondisi area packing sausage aman terkendali','Area packing sausage terpantau kondusif dan aman','Packing sausage dalam kondisi aman terpantau'],
+     no:['Area packing sausage terpantau ada penumpukan produk','Kondisi area packing sausage perlu perhatian, ada antrian','Area packing sausage terpantau kurang kondusif, produk menumpuk','Packing sausage terpantau tidak lancar, produk mengantre']}
+  ]},
+  a11:{items:[
+    {id:'t-friyer',
+     ok:['Area Friyer terpantau aman, mesin beroperasi normal','Friyer berjalan lancar, tidak ditemukan kendala di area','Kondisi area Friyer baik, proses penggorengan berlangsung stabil','Friyer terpantau kondusif, aktivitas produksi berjalan tanpa hambatan'],
+     no:['Area Friyer terpantau ada gangguan, mesin perlu pengecekan','Friyer tidak beroperasi normal, ditemukan kendala di area','Kondisi area Friyer kurang kondusif, proses penggorengan terhambat','Friyer terpantau bermasalah, perlu penanganan segera']},
+    {id:'t-chamber-sp',
+     ok:['Area Chamber SP terpantau aman, suhu terjaga stabil','Chamber SP berjalan normal, tidak ada indikasi gangguan','Kondisi Chamber SP terpantau baik, proses smoking berlangsung lancar','Chamber SP terpantau kondusif, sistem berjalan sesuai standar'],
+     no:['Area Chamber SP terpantau ada anomali suhu, perlu dicek','Chamber SP ditemukan gangguan, proses tidak berjalan normal','Kondisi Chamber SP kurang kondusif, terdapat kendala pada sistem','Chamber SP terpantau bermasalah, perlu perhatian lebih lanjut']},
+    {id:'t-mp-further',
+     ok:['MP Further terpantau aman, lini produksi berjalan lancar','Further processing berjalan normal, tidak ada hambatan di area','Kondisi MP Further baik, aktivitas produksi berlangsung stabil','MP Further terpantau kondusif, proses produksi berjalan sesuai rencana'],
+     no:['MP Further terpantau ada hambatan pada lini produksi','Further processing tidak berjalan normal, ditemukan kendala','Kondisi MP Further kurang kondusif, aktivitas produksi terganggu','MP Further terpantau bermasalah, proses produksi perlu dievaluasi']},
+    {id:'t-mp-sausage',
+     ok:['MP Sausage terpantau aman, proses produksi sosis berjalan lancar','Sausage processing berjalan normal, tidak ada kendala di area','Kondisi MP Sausage baik, lini produksi sosis berlangsung stabil','MP Sausage terpantau kondusif, aktivitas produksi berjalan sesuai standar'],
+     no:['MP Sausage terpantau ada kendala pada lini produksi sosis','Sausage processing tidak berjalan normal, ditemukan gangguan','Kondisi MP Sausage kurang kondusif, produksi sosis terhambat','MP Sausage terpantau bermasalah, lini produksi perlu diperiksa']}
+  ]},
+  a12:{items:[
+    {id:'t-mushola',
+     ok:['Mushola terpantau aman, area bersih dan kondusif','Kondisi Mushola baik, tidak ditemukan hal yang perlu diperhatikan','Mushola terpantau tenang dan aman, tidak ada aktivitas mencurigakan','Area Mushola terpantau kondusif, situasi berjalan normal'],
+     no:['Mushola terpantau tidak kondusif, perlu pengecekan','Kondisi Mushola perlu perhatian, ditemukan hal yang tidak semestinya','Mushola terpantau ada hal mencurigakan, perlu ditindaklanjuti','Area Mushola tidak aman, perlu dilakukan pemeriksaan segera']},
+    {id:'t-nitrogen',
+     ok:['Area gas LPG & Nitrogen terpantau aman, pintu terkunci','Tabung LPG & Nitrogen dalam kondisi aman, area terkunci rapat','Area penyimpanan LPG & Nitrogen terpantau kondusif, akses terkunci','Gas LPG & Nitrogen terpantau aman, tidak ada indikasi kebocoran, pintu terkunci'],
+     no:['Area gas LPG & Nitrogen terpantau pintu tidak terkunci, perlu perhatian','Pintu area LPG & Nitrogen ditemukan tidak terkunci, perlu pengecekan segera','Area penyimpanan LPG & Nitrogen tidak aman, akses pintu terbuka','Gas LPG & Nitrogen terpantau pintu tidak dalam kondisi terkunci, perlu ditindaklanjuti']}
+  ]},
+  a13:{items:[
+    {id:'t-kantin',
+     ok:['Kantin terpantau aman dan kondusif, tidak ada hal yang perlu diperhatikan','Kondisi kantin terpantau baik, suasana tenang dan tertib','Kantin terpantau kondusif, aktivitas makan berlangsung dengan tertib','Area kantin aman terkendali, situasi berjalan normal dan kondusif'],
+     no:['Kantin terpantau kurang kondusif, perlu penertiban','Kondisi kantin perlu perhatian, ditemukan situasi tidak tertib','Kantin terpantau tidak kondusif, aktivitas di area perlu ditertibkan','Area kantin terpantau ada hal yang perlu ditindaklanjuti segera']},
+    {id:'t-smoking',
+     ok:['Smoking area terpantau aman, aktivitas tim yang istirahat tampak kondusif','Area merokok terpantau kondusif, karyawan yang beristirahat tertib di tempat yang ditentukan','Smoking area terpantau baik, tim yang sedang istirahat beraktivitas dengan tertib','Area smoking terpantau aman, karyawan istirahat berlangsung tertib dan kondusif'],
+     no:['Smoking area terpantau tidak kondusif, perlu penertiban karyawan','Area merokok terpantau ada karyawan yang tidak pada tempatnya, perlu ditegur','Smoking area terpantau kurang tertib, aktivitas istirahat perlu diperhatikan','Area smoking terpantau perlu penertiban, situasi kurang kondusif']},
+    {id:'t-ws-tungku',
+     ok:['WS & Tungku terpantau aman, tidak ada aktivitas mencurigakan di area','Area WS dan Tungku terpantau kondusif, tidak ditemukan kendala','WS & Tungku terpantau dalam kondisi baik, situasi aman terkendali','Area WS dan Tungku terpantau aman, tidak ada hal yang perlu ditindaklanjuti'],
+     no:['WS & Tungku terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Area WS dan Tungku terpantau tidak kondusif, ditemukan hal tidak semestinya','WS & Tungku terpantau ada kendala, perlu penanganan segera','Area WS dan Tungku terpantau perlu perhatian lebih lanjut']}
+  ]},
+  a14:{items:[
+    {id:'t-wwtp-p2',
+     ok:['WWTP Plan 2 terpantau aman dan kondusif, sistem pengolahan berjalan normal','Kondisi WWTP Plan 2 terpantau baik, tidak ditemukan kendala pada sistem','WWTP Plan 2 terpantau kondusif, proses pengolahan limbah berlangsung stabil','Area WWTP Plan 2 aman terkendali, operasional berjalan sesuai standar'],
+     no:['WWTP Plan 2 terpantau ada gangguan pada sistem pengolahan, perlu pengecekan','Kondisi WWTP Plan 2 perlu perhatian, ditemukan kendala operasional','WWTP Plan 2 terpantau tidak normal, proses pengolahan limbah terganggu','Area WWTP Plan 2 perlu penanganan segera, sistem tidak berjalan optimal']},
+    {id:'t-loker-mp',
+     ok:['Loker MP terpantau aman, terdapat petugas stand by di area','Area loker MP kondusif, petugas berjaga memastikan keamanan','Loker MP terpantau baik, petugas stand by siap mengamankan area','Kondisi loker MP aman terkendali, dijaga oleh petugas yang bertugas'],
+     no:['Loker MP terpantau tidak ada petugas stand by, perlu ditindaklanjuti','Area loker MP perlu perhatian, petugas jaga tidak ditemukan di tempat','Loker MP terpantau tidak kondusif, kehadiran petugas perlu dipastikan','Kondisi loker MP perlu dievaluasi, tidak ada petugas yang berjaga']},
+    {id:'t-loker-packing',
+     ok:['Loker Packing Plan 2 terpantau aman kondusif, secwan stand by di area','Area loker Packing Plan 2 terpantau baik, petugas secwan berjaga dengan tertib','Loker Packing Plan 2 kondusif, secwan siap dan stand by mengamankan area','Kondisi loker Packing Plan 2 aman terkendali, secwan bertugas di posisinya'],
+     no:['Loker Packing Plan 2 terpantau tidak ada secwan stand by, perlu perhatian','Area loker Packing Plan 2 perlu dicek, petugas secwan tidak ditemukan di tempat','Loker Packing Plan 2 terpantau tidak kondusif, keberadaan secwan perlu dipastikan','Kondisi loker Packing Plan 2 perlu ditindaklanjuti, secwan tidak stand by di area']}
+  ]},
+  a15:{items:[
+    {id:'t-parkir',
+     ok:['Area parkir terpantau aman, kendaraan terparkir dengan tertib','Kondisi area parkir baik, tidak ditemukan hal yang perlu diperhatikan','Area parkir terpantau kondusif, situasi kendaraan aman terkendali','Parkir terpantau aman, tidak ada aktivitas mencurigakan di area'],
+     no:['Area parkir terpantau tidak kondusif, perlu pengecekan','Kondisi area parkir perlu perhatian, ditemukan hal yang tidak semestinya','Area parkir terpantau ada kendaraan tidak pada tempatnya, perlu ditertibkan','Parkir terpantau kurang aman, perlu dilakukan pemeriksaan segera']},
+    {id:'t-wh-p2',
+     ok:['WH Plan 2 terpantau aman dan kondusif','Kondisi WH Plan 2 baik, area gudang terpantau aman','WH Plan 2 terpantau aman, tidak ditemukan hal yang perlu diperhatikan','Area WH Plan 2 terpantau kondusif dan aman terkendali'],
+     no:['WH Plan 2 terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Kondisi WH Plan 2 perlu perhatian, ditemukan kendala di area gudang','WH Plan 2 terpantau tidak kondusif, aktivitas gudang perlu diawasi','Area WH Plan 2 terpantau ada hal tidak semestinya, perlu ditindaklanjuti']}
+  ]}
+};
+
+function genPiket(){
+  const val=document.getElementById('inp-tanggal').value;
+  const tgl=formatTgl(val)||'[Tanggal]';
+  const key=shift==='Malam'?'malam':'pagi';
+  const v=variantIdx['piket'];
+  document.getElementById('preview-piket').textContent=piketCfg[key].v[v](null,tgl);
+}
+
+function getVariantFromDate(dateVal){
+  if(!dateVal)return 0;
+  const d=new Date(dateVal+'T00:00:00');
+  return d.getDate()%4;
+}
+
+function onDateChange(){
+  const val=document.getElementById('inp-tanggal').value;
+  const v=getVariantFromDate(val);
+  Object.keys(variantIdx).forEach(area=>{variantIdx[area]=v;updateBadge(area);});
+  gen('a1');gen('a2');gen('a3');gen('a4');gen('a5');gen('a6');gen('a7');gen('a8');gen('a9');gen('a10');gen('a11');gen('a12');gen('a13');gen('a14');gen('a15');genPiket();genPenutup();
+}
+
+function swapVariant(area){
+  variantIdx[area]=(variantIdx[area]+1)%4;
+  updateBadge(area);
+  if(area==='piket')genPiket();else gen(area);
+}
+
+function updateBadge(area){
+  const el=document.getElementById('badge-'+area);
+  if(el)el.textContent='V'+(variantIdx[area]+1);
+}
+
+function detectShiftFromHour(h){
+  if(h>=20||h===0)return'Malam';
+  if(h>=4&&h<8)return'Pagi';
+  return null;
+}
+
+let shiftManual=false;
+
+function setShift(el,s){
+  shift=s;
+  document.querySelectorAll('.shift-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const detected=detectShiftFromHour(new Date().getHours());
+  shiftManual=(s!==detected);
+  applyMarusDefault(s);
+  genPiket();
+}
+
+function applyShiftAuto(s){
+  shift=s;
+  document.querySelectorAll('.shift-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(s==='Malam'?'btn-malam':'btn-pagi').classList.add('active');
+  applyMarusDefault(s);
+  genPiket();
+}
+
+function applyMarusDefault(s){
+  const el=document.getElementById('t-marus');
+  el.checked=(s==='Pagi');
+  gen('a1');
+  gen('a7');
+}
+
+function updateClock(){
+  const now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mi=String(now.getMinutes()).padStart(2,'0');
+  const ss=String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock-display').textContent=`${hh}:${mi}:${ss}`;
+  if(!shiftManual){
+    const detected=detectShiftFromHour(now.getHours());
+    if(detected&&detected!==shift)applyShiftAuto(detected);
+  }
+}
+
+function addNote(area){
+  const inp=document.getElementById('note-input-'+area);
+  const val=inp.value.trim();
+  if(!val)return;
+  notes[area].push(val);
+  inp.value='';
+  renderNotes(area);
+  gen(area);
+  genPenutup();
+}
+
+document.getElementById('note-input-a1').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a1')});
+document.getElementById('note-input-a2').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a2')});
+document.getElementById('note-input-a3').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a3')});
+document.getElementById('note-input-a4').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a4')});
+document.getElementById('note-input-a5').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a5')});
+document.getElementById('note-input-a6').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a6')});
+document.getElementById('note-input-a7').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a7')});
+document.getElementById('note-input-a8').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a8')});
+document.getElementById('note-input-a9').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a9')});
+document.getElementById('note-input-a10').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a10')});
+document.getElementById('note-input-a11').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a11')});
+document.getElementById('note-input-a12').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a12')});
+document.getElementById('note-input-a13').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a13')});
+document.getElementById('note-input-a14').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a14')});
+document.getElementById('note-input-a15').addEventListener('keydown',e=>{if(e.key==='Enter')addNote('a15')});
+
+function renderNotes(area){
+  const c=document.getElementById('notes-'+area);
+  c.innerHTML='';
+  notes[area].forEach((n,i)=>{
+    const d=document.createElement('div');
+    d.className='note-item';
+    d.innerHTML=`<span class="note-dot">●</span><span style="flex:1">${n}</span><button class="note-del" onclick="delNote('${area}',${i})">×</button>`;
+    c.appendChild(d);
+  });
+}
+
+function delNote(area,i){
+  notes[area].splice(i,1);
+  renderNotes(area);
+  gen(area);
+  genPenutup();
+}
+
+function gen(area){
+  const c=cfg[area];const v=variantIdx[area];
+  let lines=[];
+  c.items.forEach(item=>{
+    const checked=document.getElementById(item.id).checked;
+    const pool=checked?item.ok:item.no;
+    lines.push(' • '+(typeof pool==='function'?pool(v):pool[v]));
+  });
+  notes[area].forEach(n=>lines.push(' • '+n));
+  document.getElementById('preview-'+area).textContent=lines.join('\n');
+  genPenutup();
+}
+
+function copyText(txt){
+  // Format WhatsApp: "• " di awal baris disalin sebagai "- " tanpa spasi depan,
+  // supaya WhatsApp menampilkannya sebagai bullet dengan teks lanjutan rata (hanging indent)
+  txt=txt.replace(/^[ \t]*•[ \t]+/gm,'- ');
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=txt;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      ta.setSelectionRange(0,ta.value.length);
+      const ok=document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(!ok)throw new Error('copy gagal');
+      return true;
+    }catch(e){
+      try{window.prompt('Salin teks ini (tahan lalu Copy):',txt);}catch(_){}
+      return false;
+    }
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+    return navigator.clipboard.writeText(txt).then(()=>true).catch(()=>fallback());
+  }
+  return Promise.resolve(fallback());
+}
+function copyArea(area){
+  const txt=document.getElementById('preview-'+area).textContent;
+  if(!txt)return;
+  const btn=document.getElementById('copy-'+area);
+  const doToast=()=>{
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tersalin';
+    showToast();
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Salin';
+    },2000);
+  };
+  copyText(txt).then(doToast);
+}
+
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+const penutupCfg={
+  ok:[
+    (s)=>`Demikian laporan kondisi pabrik pada ${s} hari ini.\nSecara keseluruhan proses produksi Plan 1, Plan 2 dan aktivitas support aman kondusif.\nTerima kasih`,
+    (s)=>`Demikian laporan kondisi pabrik ${s} ini.\nProses produksi Plan 1, Plan 2 serta seluruh aktivitas support berjalan aman dan kondusif.\nTerima kasih`,
+    (s)=>`Demikian laporan pantauan kondisi pabrik pada ${s} hari ini.\nSecara umum situasi Plan 1, Plan 2 dan area support terpantau aman dan kondusif.\nTerima kasih`,
+    (s)=>`Demikian laporan kondisi pabrik ${s} ini kami sampaikan.\nKeseluruhan proses produksi Plan 1, Plan 2 dan aktivitas support berlangsung aman kondusif.\nTerima kasih`
+  ],
+  ada:[
+    (s,list)=>`Demikian laporan kondisi pabrik pada ${s} hari ini.\nSecara keseluruhan proses produksi Plan 1, Plan 2 dan aktivitas support aman kondusif, namun tampak ada beberapa kendala sebagai berikut :\n${list}\nTerima kasih`,
+    (s,list)=>`Demikian laporan kondisi pabrik ${s} ini.\nProses produksi Plan 1, Plan 2 serta aktivitas support berjalan aman kondusif, dengan catatan beberapa hal yang perlu diperhatikan :\n${list}\nTerima kasih`,
+    (s,list)=>`Demikian laporan pantauan kondisi pabrik pada ${s} hari ini.\nSecara umum situasi Plan 1, Plan 2 dan area support terpantau aman kondusif, namun terdapat beberapa hal yang perlu ditindaklanjuti :\n${list}\nTerima kasih`,
+    (s,list)=>`Demikian laporan kondisi pabrik ${s} ini kami sampaikan.\nKeseluruhan proses produksi Plan 1, Plan 2 dan aktivitas support berlangsung aman kondusif, namun ditemukan beberapa kendala sebagai berikut :\n${list}\nTerima kasih`
+  ]
+};
+
+function genPenutup(){
+  const allAreas=Object.keys(cfg);
+  const kendala=[];
+  allAreas.forEach(area=>{
+    const c=cfg[area];
+    const v=variantIdx[area];
+    c.items.forEach(item=>{
+      const el=document.getElementById(item.id);
+      if(el&&!el.checked){
+        const pool=item.no;
+        kendala.push(typeof pool==='function'?pool(v):pool[v]);
+      }
+    });
+    notes[area].forEach(n=>kendala.push(n));
+  });
+  const shiftLabel=shift==='Malam'?'malam':'pagi';
+  const v=variantIdx['penutup'];
+  let txt;
+  if(kendala.length===0){
+    txt=penutupCfg.ok[v](shiftLabel);
+  } else {
+    const list=kendala.map(k=>' • '+k).join('\n');
+    txt=penutupCfg.ada[v](shiftLabel,list);
+  }
+  document.getElementById('preview-penutup').textContent=txt;
+  document.getElementById('badge-penutup').textContent='V'+(v+1);
+}
+
+function swapPenutup(){
+  variantIdx['penutup']=(variantIdx['penutup']+1)%4;
+  genPenutup();
+}
+
+function copyPenutup(){
+  const txt=document.getElementById('preview-penutup').textContent;
+  if(!txt)return;
+  const btn=document.getElementById('copy-penutup');
+  const doToast=()=>{
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tersalin';
+    showToast();
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Salin';
+    },2000);
+  };
+  copyText(txt).then(doToast);
+}
+
+// Init
+const today=new Date();
+const yyyy=today.getFullYear();
+const mm=String(today.getMonth()+1).padStart(2,'0');
+const dd=String(today.getDate()).padStart(2,'0');
+const todayVal=`${yyyy}-${mm}-${dd}`;
+document.getElementById('inp-tanggal').value=todayVal;
+
+const initV=getVariantFromDate(todayVal);
+Object.keys(variantIdx).forEach(area=>{variantIdx[area]=initV;updateBadge(area);});
+
+(function(){
+  const h=today.getHours();
+  const detected=detectShiftFromHour(h);
+  const defaultShift=detected||'Malam';
+  shift=defaultShift;
+  document.getElementById(defaultShift==='Malam'?'btn-malam':'btn-pagi').classList.add('active');
+  document.getElementById('t-marus').checked=(defaultShift==='Pagi');
+})();
+
+updateClock();
+setInterval(updateClock,1000);
+gen('a1');
+gen('a2');
+gen('a3');
+gen('a4');
+gen('a5');
+gen('a6');
+gen('a7');
+gen('a8');
+gen('a9');
+gen('a10');
+gen('a11');
+gen('a12');
+gen('a13');
+gen('a14');
+gen('a15');
+genPiket();
+genPenutup();
+</script>
+</body>
+</html>
