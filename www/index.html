@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laporan Keamanan</title>
+<title>Laporan Piket V.1.10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,15 @@ body{
   background:var(--red);
   border-radius:50%;
   opacity:.1;
+}
+.app-version{
+  position:absolute;top:10px;right:14px;z-index:1;
+  font-family:'DM Mono',monospace;
+  font-size:10px;font-weight:500;
+  color:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.1);
+  padding:2px 7px;border-radius:5px;
+  letter-spacing:.03em;
 }
 .logo-wrap{
   flex-shrink:0;
@@ -322,6 +331,13 @@ input[type=text]:focus{border-color:var(--red)}
 .toast.show{opacity:1}
 
 /* section spacer */
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:.5rem;
+}
+.section-head .section-label{margin-bottom:0}
+.btn-master{color:var(--ink3)}
+.btn-master:hover{color:var(--red);background:var(--red-faint)}
 .section-label{
   font-size:10px;font-weight:600;
   color:var(--ink3);letter-spacing:.08em;
@@ -335,6 +351,7 @@ input[type=text]:focus{border-color:var(--red)}
 
 <!-- HEADER -->
 <div class="header">
+  <div class="app-version" id="app-version">V.1.10</div>
   <div class="logo-wrap">
     <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M14 3L5 7V13.5C5 18.4 9 22.8 14 24C19 22.8 23 18.4 23 13.5V7L14 3Z" stroke="white" stroke-width="1.75" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
@@ -342,7 +359,7 @@ input[type=text]:focus{border-color:var(--red)}
     </svg>
   </div>
   <div class="header-text">
-    <h1>Generator Laporan Keamanan</h1>
+    <h1>Laporan Piket</h1>
     <p>PT. CPI Cicalengka — FP Division</p>
   </div>
 </div>
@@ -367,7 +384,12 @@ input[type=text]:focus{border-color:var(--red)}
 </div>
 
 <!-- PIKET -->
-<div class="section-label">Laporan Awal Piket</div>
+<div class="section-head">
+  <div class="section-label">Laporan Awal Piket</div>
+  <button class="btn-swap btn-master" onclick="swapAll()" title="Ganti semua variasi kata">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+  </button>
+</div>
 <div class="card" style="margin-bottom:.875rem">
   <div class="card-head">
     <span>Pesan Pembuka <span class="var-badge" id="badge-piket">V1</span></span>
@@ -632,8 +654,12 @@ input[type=text]:focus{border-color:var(--red)}
 <div class="section-label">Area 6</div>
 <div class="area-wrap">
   <div class="card">
-    <div class="card-head">Drystore Plan 1, Domestik, Sampah, Chemikal &amp; Boiler</div>
+    <div class="card-head">Store Room, Drystore Plan 1, Domestik, Chemikal &amp; Boiler</div>
     <div class="card-body">
+      <div class="toggle-row">
+        <span class="toggle-label">Store Room</span>
+        <label class="switch"><input type="checkbox" id="t-storeroom" checked onchange="gen('a6')"><span class="slider"></span></label>
+      </div>
       <div class="toggle-row">
         <span class="toggle-label">Drystore Plan 1</span>
         <label class="switch"><input type="checkbox" id="t-drystore-p1" checked onchange="gen('a6')"><span class="slider"></span></label>
@@ -641,10 +667,6 @@ input[type=text]:focus{border-color:var(--red)}
       <div class="toggle-row">
         <span class="toggle-label">Domestik</span>
         <label class="switch"><input type="checkbox" id="t-domestik" checked onchange="gen('a6')"><span class="slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <span class="toggle-label">Pintu Sampah</span>
-        <label class="switch"><input type="checkbox" id="t-pintu-sampah" checked onchange="gen('a6')"><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <span class="toggle-label">Gudang Chemikal</span>
@@ -1147,10 +1169,10 @@ function formatTgl(val){
 
 const piketCfg={
   malam:{v:[
-    (s,tgl)=>`Selamat malam Pak dan team management piket.\nIzin melaporkan piket sesi 1 malam hari ${tgl} di temani tim security\nTerimakasih`,
-    (s,tgl)=>`Selamat malam Pak dan rekan-rekan management piket.\nBersama ini kami laporkan pelaksanaan piket sesi 1 malam hari ${tgl} bersama tim security\nTerimakasih`,
-    (s,tgl)=>`Selamat malam Pak dan seluruh team piket.\nIzin menyampaikan laporan piket sesi 1 pada malam hari ${tgl}, didampingi oleh tim security\nTerimakasih`,
-    (s,tgl)=>`Selamat malam Bapak dan team management.\nDengan hormat kami laporkan kegiatan piket sesi 1 malam hari ${tgl} bersama tim security yang bertugas\nTerimakasih`
+    (s,tgl)=>`Selamat malam Pak dan team management piket.\nIzin melaporkan piket sesi 1 malam hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Pak dan rekan-rekan management piket.\nBersama ini kami laporkan pelaksanaan piket sesi 1 malam hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Pak dan seluruh team piket.\nIzin menyampaikan laporan piket sesi 1 pada malam hari ${tgl}\nTerimakasih`,
+    (s,tgl)=>`Selamat malam Bapak dan team management.\nDengan hormat kami laporkan kegiatan piket sesi 1 malam hari ${tgl}\nTerimakasih`
   ]},
   pagi:{v:[
     (s,tgl)=>`Selamat pagi Pak dan team management piket.\nIzin melaporkan piket sesi 2 pagi hari ${tgl}\nTerimakasih`,
@@ -1236,15 +1258,15 @@ const cfg={
      no:['Office Engineering terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Kondisi Office Engineering perlu perhatian, ditemukan hal yang tidak semestinya','Office Engineering terpantau tidak kondusif, perlu ditindaklanjuti','Area Office Engineering terpantau pintu tidak terkunci, perlu pengecekan segera']}
   ]},
   a6:{items:[
+    {id:'t-storeroom',
+     ok:['Store Room terpantau aman, pintu terkunci','Kondisi Store Room aman terkendali, pintu dalam keadaan terkunci','Store Room terpantau kondusif, pintu terkunci rapat','Area Store Room aman, tidak ditemukan hal yang perlu diperhatikan, pintu terkunci'],
+     no:['Store Room terpantau pintu tidak terkunci, perlu perhatian','Kondisi Store Room perlu pengecekan, pintu ditemukan tidak terkunci','Store Room terpantau tidak aman, pintu dalam kondisi terbuka','Area Store Room perlu waspada, pintu tidak terkunci']},
     {id:'t-drystore-p1',
      ok:['Drystore Plan 1 terpantau aman dan kondusif, pintu terkunci','Kondisi Drystore Plan 1 aman terkendali, tidak ada aktivitas mencurigakan','Drystore Plan 1 terpantau kondusif, area gudang dalam kondisi baik','Area Drystore Plan 1 aman, tidak ditemukan hal yang perlu diperhatikan'],
      no:['Drystore Plan 1 terpantau ada hal yang perlu diperhatikan, perlu pengecekan','Kondisi Drystore Plan 1 perlu perhatian, ditemukan kendala di area gudang','Drystore Plan 1 terpantau tidak kondusif, pintu tidak terkunci','Area Drystore Plan 1 terpantau ada hal tidak semestinya, perlu ditindaklanjuti']},
     {id:'t-domestik',
      ok:['Area Domestik terpantau tidak ada aktivitas, pintu terkunci','Kondisi area Domestik aman, tidak ada aktivitas dan pintu terkunci rapat','Domestik terpantau kondusif, tidak terdapat aktivitas dan pintu dalam kondisi terkunci','Area Domestik aman terkendali, tidak ada kegiatan berlangsung dan pintu terkunci'],
      no:['Area Domestik terpantau sudah ada aktivitas','Kondisi area Domestik aktif, terdapat aktivitas di area','Domestik terpantau sudah ada kegiatan berlangsung','Area Domestik terpantau aktif, sudah ada aktivitas']},
-    {id:'t-pintu-sampah',
-     ok:['Pintu sampah terpantau tertutup aman','Kondisi pintu sampah aman, dalam keadaan tertutup rapat','Pintu sampah terpantau kondusif, tertutup dan aman','Area pintu sampah aman terkendali, pintu dalam kondisi tertutup'],
-     no:['Pintu sampah terpantau dalam kondisi terbuka','Kondisi pintu sampah perlu perhatian, ditemukan dalam keadaan terbuka','Pintu sampah terpantau tidak aman, belum tertutup rapat','Area pintu sampah perlu pengecekan, pintu tidak dalam kondisi tertutup']},
     {id:'t-gudang-chemikal',
      ok:['Gudang chemikal terpantau aman, pintu terkunci','Kondisi Gudang chemikal aman terkendali, pintu terkunci rapat','Gudang chemikal terpantau kondusif, pintu dalam kondisi terkunci','Area Gudang chemikal aman, pintu terkunci dan terpantau'],
      no:['Gudang chemikal terpantau pintu tidak terkunci, perlu perhatian','Kondisi Gudang chemikal perlu pengecekan, pintu ditemukan tidak terkunci','Gudang chemikal terpantau tidak aman, pintu dalam kondisi terbuka','Area Gudang chemikal perlu waspada, pintu tidak terkunci']},
@@ -1394,29 +1416,73 @@ const cfg={
   ]}
 };
 
+const NV=12;
+let masterIdx=0;
+
+function mkSyn(pairs){
+  const map={};
+  pairs.forEach(([a,b])=>{map[a]=b;map[a[0].toUpperCase()+a.slice(1)]=b[0].toUpperCase()+b.slice(1);});
+  const keys=Object.keys(map).sort((x,y)=>y.length-x.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const re=new RegExp('\\b('+keys.join('|')+')\\b','g');
+  return t=>t.replace(re,m=>map[m]);
+}
+// Varian 5-8 memakai gaya 1, varian 9-12 memakai gaya 2 (pilihan kata diganti)
+const STYLE_AREA=[
+  t=>t,
+  mkSyn([['terpantau','terlihat'],['kondusif','tertib'],['terkendali','terjaga'],['stand by','siaga'],['standby','siaga'],['perlu pengecekan','perlu dicek'],['perlu perhatian','perlu diperhatikan'],['ditemukan','didapati'],['kendala','hambatan'],['gangguan','masalah'],['Kondisi','Keadaan'],['berjalan','berlangsung'],['aktivitas','kegiatan'],['tidak ada','tidak terdapat'],['sudah ada','sudah terdapat'],['belum ada','belum terdapat'],['pintu terkunci','pintu dalam keadaan terkunci'],['petugas','personel'],['area','lokasi'],['dalam kondisi','dalam keadaan'],['dalam keadaan','dalam posisi'],['produk','barang'],['tampak','terlihat'],['sepi','lengang'],['pintu terbuka','pintu dalam posisi terbuka'],['lancar','mulus'],['terkunci rapat','terkunci dengan baik'],['perlu ditindaklanjuti','perlu segera ditangani'],['segera','secepatnya']]),
+  mkSyn([['terpantau','teramati'],['kondusif','stabil'],['terkendali','terkontrol'],['stand by','bersiaga'],['standby','bersiaga'],['perlu pengecekan','perlu diperiksa'],['perlu perhatian','butuh perhatian'],['ditemukan','terdapat'],['gangguan','kendala'],['Kondisi','Situasi'],['lancar','normal'],['aktivitas','kegiatan'],['kegiatan','aktivitas'],['tidak ada','tidak terlihat'],['sudah ada','telah ada'],['belum ada','masih belum ada'],['terkunci','tertutup rapat dan terkunci'],['petugas','anggota jaga'],['kondisi','situasi'],['dalam keadaan','dalam kondisi'],['tidak terkunci','belum terkunci'],['terbuka','tidak tertutup'],['antrian','antrean'],['stok','persediaan'],['berjalan','terlaksana'],['perlu ditindaklanjuti','butuh tindak lanjut'],['segera','sesegera mungkin'],['tampak','nampak'],['sepi','senyap'],['berfungsi','bekerja'],['beroperasi','bekerja'],['di tempat','di posisinya'],['cukup signifikan','cukup banyak'],['dihentikan sementara','berhenti sementara'],['proses pembersihan','proses cleaning'],['pintu terbuka','pintu dalam kondisi terbuka'],['terlihat','tampak'],['kendala pada sistem','gangguan pada sistem']])
+];
+const STYLE_PIKET=[
+  t=>t,
+  mkSyn([['Izin melaporkan','Mohon izin melaporkan'],['Izin menyampaikan','Mohon izin menyampaikan'],['Terimakasih','Terima kasih'],['kami laporkan','kami sampaikan']]),
+  mkSyn([['Izin melaporkan','Izin memberikan laporan'],['Izin menyampaikan','Izin menginformasikan'],['Terimakasih','Terima kasih atas perhatiannya'],['kami laporkan','kami informasikan']])
+];
+const STYLE_PENUTUP=[
+  t=>t,
+  mkSyn([['Secara keseluruhan','Secara garis besar'],['Secara umum','Pada umumnya'],['Keseluruhan','Seluruh'],['aman kondusif','aman dan tertib'],['aman dan kondusif','aman dan tertib'],['Terima kasih','Terima kasih atas perhatiannya']]),
+  mkSyn([['Secara keseluruhan','Pada prinsipnya'],['Secara umum','Secara general'],['Keseluruhan','Seluruh rangkaian'],['aman kondusif','aman serta terkendali'],['aman dan kondusif','aman serta stabil'],['Terima kasih','Atas perhatiannya kami ucapkan terima kasih']])
+];
+function resolvePool(pool,v){
+  const base=v%4,st=Math.floor(v/4);
+  const t=typeof pool==='function'?pool(base):pool[base];
+  return STYLE_AREA[st](t);
+}
+
+function applyAllVariants(v){
+  masterIdx=v;
+  Object.keys(variantIdx).forEach(a=>{variantIdx[a]=v;updateBadge(a);});
+  Object.keys(cfg).forEach(a=>gen(a));
+  genPiket();genPenutup();
+}
+function swapAll(){applyAllVariants((masterIdx+1)%NV);}
+
 function genPiket(){
   const val=document.getElementById('inp-tanggal').value;
   const tgl=formatTgl(val)||'[Tanggal]';
   const key=shift==='Malam'?'malam':'pagi';
   const v=variantIdx['piket'];
-  document.getElementById('preview-piket').textContent=piketCfg[key].v[v](null,tgl);
+  document.getElementById('preview-piket').textContent=STYLE_PIKET[Math.floor(v/4)](piketCfg[key].v[v%4](null,tgl));
 }
 
 function getVariantFromDate(dateVal){
   if(!dateVal)return 0;
   const d=new Date(dateVal+'T00:00:00');
-  return d.getDate()%4;
+  // Berganti otomatis tiap minggu (minggu dimulai Senin, acuan 1 Jan 2024)
+  const ref=new Date('2024-01-01T00:00:00');
+  const weeks=Math.floor(Math.round((d-ref)/86400000)/7);
+  return ((weeks%NV)+NV)%NV;
 }
 
 function onDateChange(){
   const val=document.getElementById('inp-tanggal').value;
   const v=getVariantFromDate(val);
+  masterIdx=v;
   Object.keys(variantIdx).forEach(area=>{variantIdx[area]=v;updateBadge(area);});
   gen('a1');gen('a2');gen('a3');gen('a4');gen('a5');gen('a6');gen('a7');gen('a8');gen('a9');gen('a10');gen('a11');gen('a12');gen('a13');gen('a14');gen('a15');genPiket();genPenutup();
 }
 
 function swapVariant(area){
-  variantIdx[area]=(variantIdx[area]+1)%4;
+  variantIdx[area]=(variantIdx[area]+1)%NV;
   updateBadge(area);
   if(area==='piket')genPiket();else gen(area);
 }
@@ -1522,7 +1588,7 @@ function gen(area){
   c.items.forEach(item=>{
     const checked=document.getElementById(item.id).checked;
     const pool=checked?item.ok:item.no;
-    lines.push(' • '+(typeof pool==='function'?pool(v):pool[v]));
+    lines.push(' • '+resolvePool(pool,v));
   });
   notes[area].forEach(n=>lines.push(' • '+n));
   document.getElementById('preview-'+area).textContent=lines.join('\n');
@@ -1601,7 +1667,7 @@ function genPenutup(){
       const el=document.getElementById(item.id);
       if(el&&!el.checked){
         const pool=item.no;
-        kendala.push(typeof pool==='function'?pool(v):pool[v]);
+        kendala.push(resolvePool(pool,v));
       }
     });
     notes[area].forEach(n=>kendala.push(n));
@@ -1609,18 +1675,19 @@ function genPenutup(){
   const shiftLabel=shift==='Malam'?'malam':'pagi';
   const v=variantIdx['penutup'];
   let txt;
+  const stP=STYLE_PENUTUP[Math.floor(v/4)];
   if(kendala.length===0){
-    txt=penutupCfg.ok[v](shiftLabel);
+    txt=stP(penutupCfg.ok[v%4](shiftLabel));
   } else {
     const list=kendala.map(k=>' • '+k).join('\n');
-    txt=penutupCfg.ada[v](shiftLabel,list);
+    txt=stP(penutupCfg.ada[v%4](shiftLabel,'@@LIST@@')).replace('@@LIST@@',()=>list);
   }
   document.getElementById('preview-penutup').textContent=txt;
   document.getElementById('badge-penutup').textContent='V'+(v+1);
 }
 
 function swapPenutup(){
-  variantIdx['penutup']=(variantIdx['penutup']+1)%4;
+  variantIdx['penutup']=(variantIdx['penutup']+1)%NV;
   genPenutup();
 }
 
@@ -1649,6 +1716,7 @@ const todayVal=`${yyyy}-${mm}-${dd}`;
 document.getElementById('inp-tanggal').value=todayVal;
 
 const initV=getVariantFromDate(todayVal);
+masterIdx=initV;
 Object.keys(variantIdx).forEach(area=>{variantIdx[area]=initV;updateBadge(area);});
 
 (function(){
